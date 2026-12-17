@@ -1,112 +1,44 @@
-# ProyectoAI - Prediccion de Precio de Viviendas
+# Predicción de precios de viviendas
 
-**Autores:** Esteban Granados Sibaja · Juan Carlos Camacho Solano · Allan Vargas Torrer · Francisco Mora Cabezas  
-**Universidad Nacional de Costa Rica — Sede Regional Brunca, Campus Pérez Zeledón · Curso: Inteligencia Artificial · Proyecto Final**
+[![CI](https://github.com/esteban-jgs/housing-prices-ia/actions/workflows/ci.yml/badge.svg)](https://github.com/esteban-jgs/housing-prices-ia/actions/workflows/ci.yml)
+![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-1.8-F7931E?logo=scikitlearn&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.57-FF4B4B?logo=streamlit&logoColor=white)
 
-Proyecto final de IA (regresion) para predecir precios de viviendas con dos modelos comparables:
+Sistema de regresión que estima el precio de venta de una vivienda a partir de 22 características, con el dataset Ames Housing (1460 registros). Compara una Regresión Lineal con un Random Forest e incluye una app en Streamlit que explica cada predicción con SHAP y un modelo de lenguaje local (Ollama).
 
-- Regresion Lineal
-- Random Forest
+## Resultados
 
-Incluye notebook principal, entrenamiento reproducible, evaluacion con metricas (MAE, MSE, RMSE, R2) y sistema interactivo con Streamlit.
+| Modelo | MAE | RMSE | R² | RMSE en validación cruzada |
+| --- | --- | --- | --- | --- |
+| **Random Forest** (modelo final) | 17 212 USD | **27 308 USD** | **0.903** | 30 007 ± 5 023 USD |
+| Regresión Lineal con `log1p` | **16 208 USD** | 28 581 USD | 0.894 | **28 600 ± 4 533 USD** |
 
-## Modelo final seleccionado
+Se eligió Random Forest por tener el menor RMSE y el mayor R² en el conjunto de prueba. La diferencia con la Regresión Lineal no es estadísticamente significativa (prueba *t* pareada, p ≈ 0.13), y esta última es más estable y sobreajusta menos. Por eso la app muestra la estimación de ambos modelos y una combinada.
 
-**Random Forest fue seleccionado como modelo final del sistema porque obtuvo el mejor
-desempeno predictivo en el conjunto de prueba.** La Regresion Lineal con transformacion
-logaritmica (`log1p`) se reconoce como una alternativa metodologicamente solida, mas
-estable y con menor riesgo de sobreajuste, pero no fue seleccionada como modelo operativo
-debido a que presento un desempeno predictivo inferior en test. La diferencia de
-desempeno entre modelos no es estadisticamente significativa (prueba *t* pareada,
-p ≈ 0.13); por eso se opta por el mejor estimador puntual en test (Random Forest) como
-modelo desplegado, mostrando ambos modelos al usuario para una decision informada.
+Las métricas salen de [`reports/metrics_comparison.csv`](reports/metrics_comparison.csv) y el aporte de cada transformación está en [`reports/ablation_study.csv`](reports/ablation_study.csv).
 
-## Dependencias
+## Qué incluye
 
-- Probado con **Python 3.11**.
-- `requirements.txt`: dependencias minimas para ejecutar entrenamiento, prediccion y app (con versiones fijadas para reproducibilidad).
-- `requirements-notebook.txt`: dependencias adicionales para el notebook (matplotlib, seaborn, jupyter, ipywidgets).
+- Pipeline reproducible de limpieza y transformación con `Pipeline` y `ColumnTransformer`.
+- Entrenamiento, validación cruzada (KFold = 5) y ajuste de hiperparámetros con `GridSearchCV`.
+- App en Streamlit con cuatro pestañas: comparación de modelos, variables más influyentes, rendimiento y explicación con IA.
+- Predicción por consola.
+- Notebook con el análisis exploratorio, los residuos y el diagnóstico de sobreajuste.
+- 39 pruebas automatizadas que corren en GitHub Actions.
 
-## Estructura
+## Inicio rápido
 
-```text
-HousingPricesAI/
-├── data/
-│   ├── features.json        # manifest de 22 variables (fuente de verdad)
-│   └── raw/                 # train.csv, test.csv, sample_submission.csv
-├── notebooks/
-│   └── 01_housing_prices_proyecto_final.ipynb
-├── src/
-│   ├── preprocessing.py     # limpieza, transformacion, pipeline
-│   ├── train.py             # entrenamiento y evaluacion de ambos modelos
-│   └── predict.py           # prediccion por CLI
-├── app/
-│   ├── streamlit_app.py     # interfaz interactiva (4 tabs)
-│   ├── analytics.py         # metricas, importancias, percentiles
-│   ├── catalog.py           # etiquetas amigables de features
-│   ├── config.py            # constantes y metadatos de features
-│   ├── services.py          # carga de modelos, presets de entrada
-│   ├── ui.py                # componentes visuales y CSS
-│   ├── validation.py        # sanitizacion de entradas
-│   └── explainability/      # capa de explicabilidad con SHAP + LLM
-│       ├── shap_explainer.py
-│       ├── llm_provider.py  # OllamaProvider, MockProvider
-│       └── explanation_service.py
-├── models/                  # modelos entrenados (.joblib) — gitignoreados
-├── reports/
-│   ├── metrics_comparison.csv
-│   └── ablation_study.csv
-├── docs/
-│   ├── EnunciadoProyecto.md # enunciado del proyecto
-│   ├── document.md          # documento tecnico (convierte a PDF para entregar)
-│   └── dataset/             # descripcion de variables (EN + ES)
-├── tests/
-│   ├── test_pipeline.py     # 10 tests: pipeline, transformadores, metricas
-│   └── test_explainability.py # 29 tests: SHAP, LLM providers, service
-├── scripts/
-│   ├── feature_diagnostics.py
-│   ├── ablation_study.py
-│   ├── init_ollama.ps1      # setup Ollama en Windows
-│   ├── init_ollama.sh       # setup Ollama en Linux/macOS
-│   ├── setup_env.ps1
-│   ├── run_app.ps1
-│   ├── setup_env.sh
-│   └── run_app.sh
-├── .env.example             # plantilla de configuracion LLM
-├── requirements.txt
-└── README.md
-```
+Requiere Python 3.11. Los scripts crean el entorno virtual, instalan las dependencias y abren la app. Si todavía no hay modelos en `models/`, los entrenan primero.
 
-## Setup rapido
-
-```bash
-python -m venv .venv
-.\.venv\Scripts\activate
-pip install -r requirements.txt
-```
-
-Si vas a ejecutar notebooks con librerias adicionales:
-
-```bash
-pip install -r requirements-notebook.txt
-```
-
-## Setup recomendado para entrega (profesor)
-
-Windows PowerShell:
+Windows (PowerShell):
 
 ```powershell
 .\scripts\setup_env.ps1
 .\scripts\run_app.ps1
 ```
 
-Si quieres definir puerto/headless:
-
-```powershell
-.\scripts\run_app.ps1 --server.port 8507 --server.headless true
-```
-
-Linux/macOS:
+Linux o macOS:
 
 ```bash
 chmod +x scripts/setup_env.sh scripts/run_app.sh
@@ -114,137 +46,82 @@ chmod +x scripts/setup_env.sh scripts/run_app.sh
 ./scripts/run_app.sh
 ```
 
-Con argumentos opcionales:
+<details>
+<summary>Instalación manual</summary>
 
 ```bash
-./scripts/run_app.sh --server.port 8507 --server.headless true
+python -m venv .venv
+source .venv/bin/activate      # en Windows: .\.venv\Scripts\activate
+pip install -r requirements.txt
+python -m src.train
+python -m streamlit run app/streamlit_app.py
 ```
 
-Notas:
+Para ejecutar el notebook se necesitan además las dependencias de `requirements-notebook.txt`.
 
-- `run_app` entrena automaticamente si no encuentra modelos en `models/`.
-- Si faltan modelos y falta `data/raw/train.csv`, el script termina con un mensaje claro.
-- usar `python -m streamlit` dentro del entorno virtual evita conflictos de PATH con un `streamlit` global.
+</details>
 
-## Entrenamiento
+## Uso
+
+Entrenar los dos modelos (agregar `--tune` para repetir el ajuste de hiperparámetros):
 
 ```bash
 python -m src.train
 ```
 
-Alternativa recomendada para evitar conflictos de entorno:
-
-```bash
-.venv/Scripts/python.exe -m src.train
-```
-
-Salida esperada:
-
-- Modelos en `models/linear_regression.joblib` y `models/random_forest.joblib`
-- Metricas en `reports/metrics_comparison.csv` (fuente unica de verdad de las metricas)
-
-Por defecto entrena la configuracion base. Para reproducir el ajuste de
-hiperparametros del notebook (GridSearchCV con KFold=5) y persistir el modelo
-ajustado:
-
-```bash
-python -m src.train --tune
-```
-
-## Prediccion por consola
+Predecir desde la consola:
 
 ```bash
 python -m src.predict --tamano 120 --ubicacion NAmes --habitaciones 3
 ```
 
-Notas:
+Las variables que no se indican se completan con la mediana o la moda de los datos de entrenamiento.
 
-- Se usan las entradas del usuario exigidas por el enunciado (`tamano`, `ubicacion`, `habitaciones`).
-- La inferencia se ejecuta con las 22 variables definidas en `data/features.json`.
-- El script completa automaticamente el resto de variables con defaults (mediana/moda) tomados de `data/raw/train.csv`.
-
-## Pruebas
-
-Suite completa: 39 tests en total (10 de pipeline ML + 29 de capa de explicabilidad), todos pasan.
+Correr las pruebas:
 
 ```bash
+pip install pytest
 python -m pytest tests/ -v
 ```
 
-O usando unittest directamente:
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-## Diagnostico de variables
-
-Para generar reportes de correlacion, importancia de Random Forest, frecuencias categoricas y columnas con baja informacion:
+Generar los reportes de correlación, importancia y frecuencias en `reports/diagnostics/`:
 
 ```bash
 python scripts/feature_diagnostics.py
 ```
 
-Salida esperada en `reports/diagnostics/`:
+## Explicación con IA
 
-- `estadisticas_numericas.csv`
-- `estadisticas_categoricas.csv`
-- `correlacion_saleprice.csv`
-- `importancia_rf.csv`
-- `frecuencias_categoricas.csv`
-- `baja_varianza.csv`
-- `recomendaciones_features.md`
+La app usa SHAP para identificar las variables que más influyeron en cada predicción y un modelo local de Ollama para redactar la explicación en español. Los datos no salen de la computadora.
 
-## Explicacion IA (SHAP + Ollama)
+Para activarlo, se ejecuta `scripts/init_ollama.ps1` (Windows) o `scripts/init_ollama.sh` (Linux o macOS) y se copia `.env.example` como `.env`. Si Ollama no está disponible, la app genera la explicación con una plantilla a partir de los mismos factores SHAP.
 
-La app incluye una pestaña de explicabilidad que usa SHAP TreeExplainer para identificar
-las variables con mayor impacto en cada prediccion, y un LLM local (Ollama) para
-generar una explicacion en lenguaje natural en espanol.
+## Estructura
 
-Setup de Ollama (primera vez):
-
-Windows:
-
-```powershell
-.\scripts\init_ollama.ps1
+```text
+housing-prices-ia/
+├── app/                  # app en Streamlit
+│   └── explainability/   # SHAP y proveedores de LLM
+├── src/                  # preprocesamiento, entrenamiento y predicción
+├── data/                 # dataset y definición de las 22 variables
+├── notebooks/            # análisis completo
+├── reports/              # métricas y estudio de ablación
+├── docs/                 # documento técnico y descripción del dataset
+├── scripts/              # instalación, ejecución y diagnóstico
+└── tests/                # pruebas del pipeline y de la explicabilidad
 ```
 
-Linux/macOS:
+## Documentación
 
-```bash
-bash scripts/init_ollama.sh
-```
+- [Documento técnico](docs/document.md) ([PDF](docs/document.pdf))
+- [Notebook del proyecto](notebooks/01_housing_prices_proyecto_final.ipynb)
+- [Descripción del dataset](docs/dataset/data_description_es.txt)
 
-Configura el modelo en `.env` (copia `.env.example`):
+## Autores
 
-```
-LLM_PROVIDER=ollama
-OLLAMA_MODEL=qwen3:8b       # o llama3.2:3b para equipos con menos RAM
-OLLAMA_TIMEOUT=30
-```
+Proyecto final del curso Inteligencia Artificial, Universidad Nacional de Costa Rica, Sede Regional Brunca, Campus Pérez Zeledón.
 
-Si Ollama no esta disponible, la app cae automaticamente a un modo plantilla (MockProvider)
-que genera una explicacion basada en los factores SHAP sin requerir LLM.
-
-## Demo interactiva (sistema obligatorio)
-
-```bash
-python -m streamlit run app/streamlit_app.py
-```
-
-La app tiene 4 pestanas: comparacion de modelos, variables mas influyentes, rendimiento
-(MAE, MSE, RMSE, R2) y explicacion IA (SHAP + lenguaje natural). El panel lateral ajusta
-las caracteristicas clave; el resto se completa con valores tipicos automaticamente.
-
-## Flujo del proyecto
-
-1. Formulacion del problema (variable objetivo, predictores, tipo de tarea).
-2. Ingesta de datos desde `data/raw/train.csv`.
-3. Analisis exploratorio (EDA): distribucion del precio, correlaciones, outliers y sesgo geografico, cada uno con interpretacion tecnica.
-4. Limpieza y transformacion con Pipeline + ColumnTransformer (`src/preprocessing.py`).
-5. Entrenamiento de Regresion Lineal y Random Forest (`src/train.py`).
-6. Validacion cruzada (KFold=5) y ajuste de hiperparametros (GridSearchCV) en el notebook.
-7. Evaluacion comparativa con MAE, MSE, RMSE y R2, mas analisis de residuos, errores grandes, importancia de variables y diagnostico de sobreajuste.
-8. Prediccion en CLI o Streamlit (`src/predict.py`, `app/streamlit_app.py`).
-
-El detalle metodologico completo esta en `notebooks/01_housing_prices_proyecto_final.ipynb` y el documento tecnico en `docs/document.md`.
+- Esteban Granados Sibaja
+- Juan Carlos Camacho Solano
+- Allan Vargas Torrer
+- Francisco Mora Cabezas
