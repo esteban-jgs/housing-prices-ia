@@ -36,7 +36,7 @@ class InputValidator:
             if InputValidator._is_numeric_feature(feature, ref_df):
                 numeric_value = InputPreparationService.to_float(raw_value, InputPreparationService.to_float(fallback, 0.0))
                 if pd.isna(pd.to_numeric(pd.Series([raw_value]), errors="coerce").iloc[0]):
-                    notes.append(f"{feature}: se uso valor por defecto numerico por dato invalido.")
+                    notes.append(f"{feature}: se usó el valor por defecto porque el dato no es un número válido.")
 
                 numeric_value = InputPreparationService.clip_numeric_feature(feature, numeric_value, ref_df)
                 if feature in INTEGER_LIKE_FEATURES:
@@ -47,14 +47,14 @@ class InputValidator:
             text_value = str(raw_value).strip() if raw_value is not None else ""
             if text_value in {"", "nan", "None"}:
                 text_value = str(fallback)
-                notes.append(f"{feature}: se uso valor por defecto categorico por dato vacio.")
+                notes.append(f"{feature}: se usó el valor por defecto porque el dato está vacío.")
 
             if ref_df is not None and feature in ref_df.columns and not pd.api.types.is_numeric_dtype(ref_df[feature]):
                 allowed = set(ref_df[feature].dropna().astype(str).unique())
                 whitelist = {"Missing", "NoBasement", "NoGarage", "NoMasonry"}
                 if allowed and text_value not in allowed and text_value not in whitelist:
                     text_value = str(fallback)
-                    notes.append(f"{feature}: categoria no reconocida, se restauro default.")
+                    notes.append(f"{feature}: categoría no reconocida, se usó el valor por defecto.")
 
             sanitized[feature] = text_value
 

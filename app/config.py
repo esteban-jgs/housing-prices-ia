@@ -43,11 +43,11 @@ NUMERIC_FEATURE_HINTS = {
 
 FEATURE_GROUP_BLUEPRINT = [
     (
-        "Ubicacion y mercado",
+        "Ubicación y mercado",
         ["MSZoning", "Neighborhood", "LotArea"],
     ),
     (
-        "Tamano y distribucion",
+        "Tamaño y distribución",
         [
             "GrLivArea",
             "TotalBsmtSF",
@@ -76,64 +76,64 @@ FEATURE_GROUP_BLUEPRINT = [
 
 FEATURE_METADATA: dict[str, dict[str, str]] = {
     "MSZoning": {
-        "label": "Tipo de zonificacion municipal",
+        "label": "Tipo de zonificación municipal",
         "help": "Define el tipo de uso permitido para el lote (residencial, comercial, etc.).",
     },
     "Neighborhood": {
         "label": "Barrio o zona",
-        "help": "Ubicacion general de la vivienda dentro de la ciudad.",
+        "help": "Ubicación general de la vivienda dentro de la ciudad.",
     },
     "LotArea": {
-        "label": "Tamano total del lote (ft2)",
-        "help": "Superficie total del terreno donde esta construida la vivienda.",
+        "label": "Tamaño total del lote (ft²)",
+        "help": "Superficie total del terreno donde está construida la vivienda.",
     },
     "LotFrontage": {
         "label": "Frente del lote (pies lineales)",
         "help": "Longitud del frente del lote que da a la calle.",
     },
     "YearBuilt": {
-        "label": "Anio de construccion",
-        "help": "Anio en que se construyo originalmente la vivienda.",
+        "label": "Año de construcción",
+        "help": "Año en que se construyó originalmente la vivienda.",
     },
     "YearRemodAdd": {
-        "label": "Anio de ultima remodelacion",
-        "help": "Anio de la remodelacion o renovacion mas reciente.",
+        "label": "Año de última remodelación",
+        "help": "Año de la remodelación o renovación más reciente.",
     },
     "OverallQual": {
         "label": "Calidad general de materiales y acabados",
-        "help": "Puntaje de 1 (muy basica) a 10 (lujo) de materiales y acabados.",
+        "help": "Puntaje de 1 (muy básica) a 10 (lujo) de materiales y acabados.",
     },
     "OverallCond": {
-        "label": "Estado general de conservacion",
+        "label": "Estado general de conservación",
         "help": "Nivel general de mantenimiento y desgaste de la vivienda.",
     },
     "GrLivArea": {
-        "label": "Area habitable sobre nivel del suelo (ft2)",
-        "help": "Area util interior en pisos principales, sin contar sotano.",
+        "label": "Área habitable sobre nivel del suelo (ft²)",
+        "help": "Área útil interior en pisos principales, sin contar sótano.",
     },
     "1stFlrSF": {
-        "label": "Area del primer piso (ft2)",
-        "help": "Metros de superficie del primer piso en pies cuadrados.",
+        "label": "Área del primer piso (ft²)",
+        "help": "Superficie del primer piso en pies cuadrados.",
     },
     "2ndFlrSF": {
-        "label": "Area del segundo piso (ft2)",
-        "help": "Metros de superficie del segundo piso en pies cuadrados.",
+        "label": "Área del segundo piso (ft²)",
+        "help": "Superficie del segundo piso en pies cuadrados.",
     },
     "TotalBsmtSF": {
-        "label": "Area total del sotano (ft2)",
-        "help": "Superficie completa del sotano, terminado o no.",
+        "label": "Área total del sótano (ft²)",
+        "help": "Superficie completa del sótano, terminado o no.",
     },
     "BsmtFinSF1": {
-        "label": "Area de sotano terminada (ft2)",
-        "help": "Parte del sotano que ya tiene acabado utilizable.",
+        "label": "Área de sótano terminada (ft²)",
+        "help": "Parte del sótano que ya tiene acabado utilizable.",
     },
     "BsmtUnfSF": {
-        "label": "Area de sotano sin terminar (ft2)",
-        "help": "Parte del sotano en obra gris o sin acabados.",
+        "label": "Área de sótano sin terminar (ft²)",
+        "help": "Parte del sótano en obra gris o sin acabados.",
     },
     "FullBath": {
         "label": "Baños completos",
-        "help": "Cantidad de baños completos (lavamanos, sanitario y ducha/banera).",
+        "help": "Cantidad de baños completos (lavamanos, sanitario y ducha/bañera).",
     },
     "HalfBath": {
         "label": "Medios baños",
@@ -141,7 +141,7 @@ FEATURE_METADATA: dict[str, dict[str, str]] = {
     },
     "BedroomAbvGr": {
         "label": "Dormitorios sobre nivel del suelo",
-        "help": "Numero de dormitorios en pisos principales.",
+        "help": "Número de dormitorios en pisos principales.",
     },
     "KitchenQual": {
         "label": "Calidad de cocina",
@@ -153,46 +153,46 @@ FEATURE_METADATA: dict[str, dict[str, str]] = {
     },
     "GarageCars": {
         "label": "Capacidad de autos en garage",
-        "help": "Numero aproximado de autos que caben en el garage.",
+        "help": "Número aproximado de autos que caben en el garage.",
     },
     "GarageArea": {
-        "label": "Area de garage (ft2)",
+        "label": "Área de garage (ft²)",
         "help": "Superficie del garage en pies cuadrados.",
     },
     "GarageYrBlt": {
-        "label": "Anio de construccion del garage",
-        "help": "Anio en que se construyo el garage.",
+        "label": "Año de construcción del garage",
+        "help": "Año en que se construyó el garage.",
     },
     "GarageFinish": {
         "label": "Nivel de acabado del garage",
-        "help": "Indica si el garage esta terminado, semi terminado o sin terminar.",
+        "help": "Indica si el garage está terminado, semi terminado o sin terminar.",
     },
     "MasVnrArea": {
-        "label": "Area de revestimiento de mamposteria (ft2)",
-        "help": "Superficie de revestimiento decorativo exterior en mamposteria.",
+        "label": "Área de revestimiento de mampostería (ft²)",
+        "help": "Superficie de revestimiento decorativo exterior en mampostería.",
     },
     "MasVnrType": {
         "label": "Tipo de revestimiento exterior",
         "help": "Material principal del revestimiento decorativo de fachada.",
     },
     "OpenPorchSF": {
-        "label": "Area de porche abierto (ft2)",
+        "label": "Área de porche abierto (ft²)",
         "help": "Superficie de porche sin cerramiento.",
     },
     "WoodDeckSF": {
-        "label": "Area de terraza de madera (ft2)",
+        "label": "Área de terraza de madera (ft²)",
         "help": "Superficie de deck o terraza de madera.",
     },
     "Fireplaces": {
         "label": "Cantidad de chimeneas",
-        "help": "Numero de chimeneas en la vivienda.",
+        "help": "Número de chimeneas en la vivienda.",
     },
     "BsmtQual": {
-        "label": "Calidad del sotano",
-        "help": "Calidad general percibida del sotano.",
+        "label": "Calidad del sótano",
+        "help": "Calidad general percibida del sótano.",
     },
     "SaleCondition": {
-        "label": "Condicion de venta",
+        "label": "Condición de venta",
         "help": "Contexto de la venta, por ejemplo normal o urgente.",
     },
     "ExterQual": {
@@ -228,7 +228,7 @@ CATEGORICAL_OPTION_LABELS_BY_FEATURE: dict[str, dict[str, str]] = {
         "TA": "Promedio",
         "Fa": "Regular",
         "Po": "Mala",
-        "NoBasement": "Sin sotano",
+        "NoBasement": "Sin sótano",
         "Missing": "Sin dato",
     },
     "GarageFinish": {
@@ -240,17 +240,17 @@ CATEGORICAL_OPTION_LABELS_BY_FEATURE: dict[str, dict[str, str]] = {
     },
     "MasVnrType": {
         "BrkFace": "Ladrillo (frente)",
-        "BrkCmn": "Ladrillo comun",
+        "BrkCmn": "Ladrillo común",
         "Stone": "Piedra",
         "None": "Sin revestimiento",
-        "NoMasonry": "Sin mamposteria",
+        "NoMasonry": "Sin mampostería",
         "Missing": "Sin dato",
     },
     "SaleCondition": {
         "Normal": "Venta normal",
-        "Abnorml": "Venta atipica",
+        "Abnorml": "Venta atípica",
         "AdjLand": "Ajuste por terreno",
-        "Alloca": "Asignacion entre propiedades",
+        "Alloca": "Asignación entre propiedades",
         "Family": "Venta entre familiares",
         "Partial": "Venta parcial",
         "Missing": "Sin dato",
@@ -265,7 +265,7 @@ CATEGORICAL_OPTION_LABELS_BY_FEATURE: dict[str, dict[str, str]] = {
         "Missing": "Sin dato",
     },
     "MSZoning": {
-        "A": "Agricola",
+        "A": "Agrícola",
         "C": "Comercial",
         "FV": "Residencial flotante",
         "I": "Industrial",

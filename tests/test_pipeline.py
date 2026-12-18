@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from src.predict import build_user_values  # noqa: E402
 from src.preprocessing import (  # noqa: E402
     DomainImputer,
     QuantileClipper,
@@ -108,6 +109,20 @@ class TestMetrics(unittest.TestCase):
         m = calculate_metrics(y, p)
         self.assertAlmostEqual(m["RMSE"], m["MSE"] ** 0.5, places=6)
         self.assertGreater(m["R2"], 0.9)
+
+
+class TestPredictInputs(unittest.TestCase):
+    """Datos que llegan por la línea de comandos."""
+
+    def test_size_is_converted_from_square_meters(self):
+        values = build_user_values(100, "NAmes", 3, {"NAmes"})
+        self.assertAlmostEqual(values["GrLivArea"], 1076.39)
+
+    def test_invalid_values_are_rejected(self):
+        for size, neighborhood, bedrooms in [(0, "NAmes", 3), (100, "Uvita", 3), (100, "NAmes", -1)]:
+            with self.subTest(size=size, neighborhood=neighborhood, bedrooms=bedrooms):
+                with self.assertRaises(ValueError):
+                    build_user_values(size, neighborhood, bedrooms, {"NAmes"})
 
 
 class TestInputValidator(unittest.TestCase):

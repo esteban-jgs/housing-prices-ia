@@ -14,21 +14,24 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 MODELS_DIR = PROJECT_ROOT / "models"
 DEFAULT_TRAIN_PATH = PROJECT_ROOT / "data" / "raw" / "train.csv"
 
+# El dataset guarda las superficies en pies cuadrados.
+SQFT_PER_M2 = 10.7639
+
 
 def load_model(model_name: str, models_dir: Path):
     model_path = models_dir / f"{model_name}.joblib"
     if not model_path.exists():
         raise FileNotFoundError(
-            f"No se encontro {model_path}. Ejecuta primero: python -m src.train"
+            f"No se encontró {model_path}. Ejecuta primero: python -m src.train"
         )
     return joblib.load(model_path)
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Predecir precio de vivienda")
-    parser.add_argument("--tamano", type=float, required=True, help="Tamano en m2")
+    parser.add_argument("--tamano", type=float, required=True, help="Tamaño en m²")
     parser.add_argument("--ubicacion", type=str, required=True, help="Barrio o zona")
-    parser.add_argument("--habitaciones", type=int, required=True, help="Numero de habitaciones")
+    parser.add_argument("--habitaciones", type=int, required=True, help="Número de habitaciones")
     parser.add_argument(
         "--train-csv",
         type=Path,
@@ -49,7 +52,7 @@ def build_feature_defaults(train_csv: Path, features: list[str]) -> dict[str, ob
 
     if not train_csv.exists():
         raise FileNotFoundError(
-            f"No se encontro {train_csv}. Este script requiere train.csv para completar todas las features."
+            f"No se encontró {train_csv}. Este script requiere train.csv para completar todas las features."
         )
 
     df = pd.read_csv(train_csv)
@@ -79,6 +82,27 @@ def build_feature_defaults(train_csv: Path, features: list[str]) -> dict[str, ob
     return defaults
 
 
+def build_user_values(
+    size_m2: float, neighborhood: str, bedrooms: int, known_neighborhoods: set[str]
+) -> dict[str, object]:
+    """Valida los datos del usuario y los pasa a las unidades del dataset."""
+    if size_m2 <= 0:
+        raise ValueError("El tamaño debe ser mayor que cero.")
+    if bedrooms < 0:
+        raise ValueError("El número de habitaciones no puede ser negativo.")
+    if neighborhood not in known_neighborhoods:
+        raise ValueError(
+            f"No existe la zona '{neighborhood}'. Opciones: "
+            + ", ".join(sorted(known_neighborhoods))
+        )
+
+    return {
+        "GrLivArea": size_m2 * SQFT_PER_M2,
+        "Neighborhood": neighborhood,
+        "BedroomAbvGr": bedrooms,
+    }
+
+
 def main() -> None:
     args = parse_args()
 
@@ -88,11 +112,13 @@ def main() -> None:
     features = load_features()
     defaults = build_feature_defaults(args.train_csv, features)
 
-    user_values = {
-        "GrLivArea": args.tamano,
-        "Neighborhood": args.ubicacion,
-        "BedroomAbvGr": args.habitaciones,
-    }
+    neighborhoods = set(pd.read_csv(args.train_csv, usecols=["Neighborhood"])["Neighborhood"])
+    try:
+        user_values = build_user_values(
+            args.tamano, args.ubicacion, args.habitaciones, neighborhoods
+        )
+    except ValueError as error:
+        raise SystemExit(f"Error: {error}") from error
 
     sample_values = {feature: defaults[feature] for feature in features}
     sample_values.update(user_values)
@@ -101,11 +127,11 @@ def main() -> None:
     linear_pred = float(linear_model.predict(sample)[0])
     rf_pred = float(rf_model.predict(sample)[0])
 
-    print("\nPrediccion de precio")
-    print(f"Features usadas: {sample.shape[1]} / {len(features)} (segun data/features.json)")
+    print("\nPredicción de precio")
+    print(f"Features usadas: {sample.shape[1]} / {len(features)} (según data/features.json)")
     print(f"Defaults tomados de: {args.train_csv}")
     print("Overrides del usuario:", ", ".join(user_values.keys()))
-    print(f"Regresion Lineal: {linear_pred:,.2f}")
+    print(f"Regresión Lineal: {linear_pred:,.2f}")
     print(f"Random Forest:    {rf_pred:,.2f}")
     print(f"Diferencia abs:   {abs(rf_pred - linear_pred):,.2f}")
 
