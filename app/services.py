@@ -246,7 +246,7 @@ class InputPreparationService:
             target = current * (1.0 + area_delta_pct / 100.0)
             target = InputPreparationService.clip_numeric_feature("GrLivArea", target, ref_df)
             updated["GrLivArea"] = round(target, 1)
-            changes.append(f"{FeatureCatalog.label('GrLivArea')}: {current:,.0f} -> {target:,.0f} ft2")
+            changes.append(f"{FeatureCatalog.label('GrLivArea')}: {current:,.0f} -> {target:,.0f} ft²")
 
         if "OverallQual" in updated and quality_delta != 0:
             current = InputPreparationService.to_float(updated["OverallQual"], 5.0)
