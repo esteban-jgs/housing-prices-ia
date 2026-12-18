@@ -115,7 +115,7 @@ housing-prices-ia/
 
 ## Documentation
 
-- [Technical document](docs/document.md) ([PDF](docs/document.pdf)), in Spanish
+- [Technical document](docs/document.md), in Spanish
 - [Project notebook](notebooks/01_housing_prices_proyecto_final.ipynb), in Spanish
 - [Dataset description](docs/dataset/data_description.txt)
 
