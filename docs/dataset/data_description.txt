@@ -1,5 +1,4 @@
 
-#ESTA Sí
 MSSubClass: Identifies the type of dwelling involved in the sale.	
 
         20	1-STORY 1946 & NEWER ALL STYLES
@@ -19,7 +18,6 @@ MSSubClass: Identifies the type of dwelling involved in the sale.
        180	PUD - MULTILEVEL - INCL SPLIT LEV/FOYER
        190	2 FAMILY CONVERSION - ALL STYLES AND AGES
 
-#ESTA Sí
 MSZoning: Identifies the general zoning classification of the sale.
 		
        A	Agriculture
@@ -33,7 +31,6 @@ MSZoning: Identifies the general zoning classification of the sale.
 	
 LotFrontage: Linear feet of street connected to property
 
-#ESTA Sí
 LotArea: Lot size in square feet
 
 Street: Type of road access to property
