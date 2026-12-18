@@ -17,9 +17,9 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - name: Instalar dependencias
+      - name: Install dependencies
         run: pip install -r requirements.txt pytest
-      - name: Entrenar los modelos
+      - name: Train the models
         run: python -m src.train
-      - name: Correr las pruebas
+      - name: Run the tests
         run: python -m pytest tests/ -v
