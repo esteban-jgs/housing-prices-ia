@@ -97,7 +97,7 @@ def corr_report(df: pd.DataFrame) -> pd.DataFrame:
 
 def categorical_frequency_report(df: pd.DataFrame) -> pd.DataFrame:
     rows: list[pd.DataFrame] = []
-    for col in df.select_dtypes(include=["object", "str"]).columns:
+    for col in df.select_dtypes(include=["object"]).columns:
         freq = df[col].value_counts(dropna=False).reset_index()
         freq.columns = ["valor", "frecuencia"]
         freq["variable"] = col
@@ -162,7 +162,7 @@ def main() -> None:
     args.out_dir.mkdir(parents=True, exist_ok=True)
 
     stats_num = df.describe(include=["number"]).T
-    stats_cat = df.describe(include=["object", "str"]).T
+    stats_cat = df.describe(include=["object"]).T
     corr_df = corr_report(df)
     imp_df = rf_importance_report(df)
     freq_cat = categorical_frequency_report(df)
