@@ -1,4 +1,7 @@
-"""Ablation study: quantifies the contribution of each preprocessing improvement."""
+"""Ablation study: quantifies the contribution of each preprocessing improvement.
+
+Run it from the project root: python -m scripts.ablation_study
+"""
 
 from __future__ import annotations
 
@@ -19,7 +22,6 @@ from sklearn.preprocessing import (
 )
 
 from src.preprocessing import (
-    AgeFeatureCreator,
     DomainImputer,
     QuantileClipper,
     RareCategoryGrouper,
@@ -192,7 +194,6 @@ def run_eval(label, model, X_tr, y_tr, X_te, y_te, kf):
         model, X_tr, y_tr, cv=kf,
         scoring="neg_root_mean_squared_error", n_jobs=-1,
     )
-    delta_mae = ""
     return {"label": label, "MAE": mae, "RMSE": rmse, "R2": r2,
             "cv_mean": cv.mean(), "cv_std": cv.std()}
 
