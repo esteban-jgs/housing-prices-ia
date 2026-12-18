@@ -5,7 +5,7 @@
 
 **Estudiantes:** 
 - Esteban Granados Sibaja 
-- uan Carlos Camacho Solano
+- Juan Carlos Camacho Solano
 - Allan Vargas Torrer
 - Francisco Mora Cabezas
   
