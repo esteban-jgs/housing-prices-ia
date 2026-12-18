@@ -1,35 +1,37 @@
-# Predicción de precios de viviendas
+# Housing Price Prediction
 
 [![CI](https://github.com/esteban-jgs/housing-prices-ia/actions/workflows/ci.yml/badge.svg)](https://github.com/esteban-jgs/housing-prices-ia/actions/workflows/ci.yml)
 ![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.8-F7931E?logo=scikitlearn&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.57-FF4B4B?logo=streamlit&logoColor=white)
 
-Sistema de regresión que estima el precio de venta de una vivienda a partir de 22 características, con el dataset Ames Housing (1460 registros). Compara una Regresión Lineal con un Random Forest e incluye una app en Streamlit que explica cada predicción con SHAP y un modelo de lenguaje local (Ollama).
+Regression system that estimates the sale price of a house from 22 features, using the Ames Housing dataset (1,460 records). It compares a Linear Regression with a Random Forest and includes a Streamlit app that explains each prediction with SHAP and a local language model (Ollama).
 
-## Resultados
+Built as the final project of the Artificial Intelligence course at Universidad Nacional de Costa Rica (UNA). The app, the notebook and the technical document are in Spanish.
 
-| Modelo | MAE | RMSE | R² | RMSE en validación cruzada |
+## Results
+
+| Model | MAE | RMSE | R² | Cross-validation RMSE |
 | --- | --- | --- | --- | --- |
-| **Random Forest** (modelo final) | 17 212 USD | **27 308 USD** | **0.903** | 30 007 ± 5 023 USD |
-| Regresión Lineal con `log1p` | **16 208 USD** | 28 581 USD | 0.894 | **28 600 ± 4 533 USD** |
+| **Random Forest** (final model) | $17,212 | **$27,308** | **0.903** | $30,007 ± $5,023 |
+| Linear Regression with `log1p` | **$16,208** | $28,581 | 0.894 | **$28,600 ± $4,533** |
 
-Se eligió Random Forest por tener el menor RMSE y el mayor R² en el conjunto de prueba. La diferencia con la Regresión Lineal no es estadísticamente significativa (prueba *t* pareada, p ≈ 0.13), y esta última es más estable y sobreajusta menos. Por eso la app muestra la estimación de ambos modelos y una combinada.
+Random Forest was chosen for its lower RMSE and higher R² on the test set. The difference with Linear Regression is not statistically significant (paired *t*-test, p ≈ 0.13), and the linear model is more stable and overfits less. For that reason, the app shows the estimate of both models and a combined one.
 
-Las métricas salen de [`reports/metrics_comparison.csv`](reports/metrics_comparison.csv) y el aporte de cada transformación está en [`reports/ablation_study.csv`](reports/ablation_study.csv).
+The metrics come from [`reports/metrics_comparison.csv`](reports/metrics_comparison.csv), and the effect of each transformation is in [`reports/ablation_study.csv`](reports/ablation_study.csv).
 
-## Qué incluye
+## Features
 
-- Pipeline reproducible de limpieza y transformación con `Pipeline` y `ColumnTransformer`.
-- Entrenamiento, validación cruzada (KFold = 5) y ajuste de hiperparámetros con `GridSearchCV`.
-- App en Streamlit con cuatro pestañas: comparación de modelos, variables más influyentes, rendimiento y explicación con IA.
-- Predicción por consola.
-- Notebook con el análisis exploratorio, los residuos y el diagnóstico de sobreajuste.
-- 39 pruebas automatizadas que corren en GitHub Actions.
+- Reproducible cleaning and transformation pipeline with `Pipeline` and `ColumnTransformer`.
+- Training, cross-validation (KFold = 5) and hyperparameter tuning with `GridSearchCV`.
+- Streamlit app with four tabs: model comparison, most influential variables, performance and AI explanation.
+- Command-line predictions.
+- Notebook with the exploratory analysis, residuals and overfitting diagnosis.
+- 39 automated tests that run on GitHub Actions.
 
-## Inicio rápido
+## Getting started
 
-Requiere Python 3.11. Los scripts crean el entorno virtual, instalan las dependencias y abren la app. Si todavía no hay modelos en `models/`, los entrenan primero.
+Requires Python 3.11. The scripts create the virtual environment, install the dependencies and open the app. If there are no models in `models/` yet, they train them first.
 
 Windows (PowerShell):
 
@@ -38,7 +40,7 @@ Windows (PowerShell):
 .\scripts\run_app.ps1
 ```
 
-Linux o macOS:
+Linux or macOS:
 
 ```bash
 chmod +x scripts/setup_env.sh scripts/run_app.sh
@@ -47,81 +49,77 @@ chmod +x scripts/setup_env.sh scripts/run_app.sh
 ```
 
 <details>
-<summary>Instalación manual</summary>
+<summary>Manual installation</summary>
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate      # en Windows: .\.venv\Scripts\activate
+source .venv/bin/activate      # on Windows: .\.venv\Scripts\activate
 pip install -r requirements.txt
 python -m src.train
 python -m streamlit run app/streamlit_app.py
 ```
 
-Para ejecutar el notebook se necesitan además las dependencias de `requirements-notebook.txt`.
+The notebook also needs the dependencies in `requirements-notebook.txt`.
 
 </details>
 
-## Uso
+## Usage
 
-Entrenar los dos modelos (agregar `--tune` para repetir el ajuste de hiperparámetros):
+Train both models (add `--tune` to repeat the hyperparameter tuning):
 
 ```bash
 python -m src.train
 ```
 
-Predecir desde la consola:
+Predict from the command line, with the size, neighborhood and number of bedrooms:
 
 ```bash
 python -m src.predict --tamano 120 --ubicacion NAmes --habitaciones 3
 ```
 
-Las variables que no se indican se completan con la mediana o la moda de los datos de entrenamiento.
+Any other variable is filled in with the median or mode of the training data.
 
-Correr las pruebas:
+Run the tests:
 
 ```bash
 pip install pytest
 python -m pytest tests/ -v
 ```
 
-Generar los reportes de correlación, importancia y frecuencias en `reports/diagnostics/`:
+Generate the correlation, importance and frequency reports in `reports/diagnostics/`:
 
 ```bash
 python scripts/feature_diagnostics.py
 ```
 
-## Explicación con IA
+## AI explanation
 
-La app usa SHAP para identificar las variables que más influyeron en cada predicción y un modelo local de Ollama para redactar la explicación en español. Los datos no salen de la computadora.
+The app uses SHAP to find the variables that influenced each prediction the most, and a local Ollama model to write the explanation in Spanish. With the default configuration, the data never leaves your computer.
 
-Para activarlo, se ejecuta `scripts/init_ollama.ps1` (Windows) o `scripts/init_ollama.sh` (Linux o macOS) y se copia `.env.example` como `.env`. Si Ollama no está disponible, la app genera la explicación con una plantilla a partir de los mismos factores SHAP.
+To enable it, run `scripts/init_ollama.ps1` (Windows) or `scripts/init_ollama.sh` (Linux or macOS) and copy `.env.example` to `.env`. If Ollama is not available, the app builds the explanation from a template with the same SHAP factors.
 
-## Estructura
+## Project structure
 
 ```text
 housing-prices-ia/
-├── app/                  # app en Streamlit
-│   └── explainability/   # SHAP y proveedores de LLM
-├── src/                  # preprocesamiento, entrenamiento y predicción
-├── data/                 # dataset y definición de las 22 variables
-├── notebooks/            # análisis completo
-├── reports/              # métricas y estudio de ablación
-├── docs/                 # documento técnico y descripción del dataset
-├── scripts/              # instalación, ejecución y diagnóstico
-└── tests/                # pruebas del pipeline y de la explicabilidad
+├── app/                  # Streamlit app
+│   └── explainability/   # SHAP and LLM providers
+├── src/                  # preprocessing, training and prediction
+├── data/                 # dataset and definition of the 22 variables
+├── notebooks/            # full analysis
+├── reports/              # metrics and ablation study
+├── docs/                 # technical document and dataset description
+├── scripts/              # setup, execution and diagnostics
+└── tests/                # pipeline and explainability tests
 ```
 
-## Documentación
+## Documentation
 
-- [Documento técnico](docs/document.md) ([PDF](docs/document.pdf))
-- [Notebook del proyecto](notebooks/01_housing_prices_proyecto_final.ipynb)
-- [Descripción del dataset](docs/dataset/data_description_es.txt)
+- [Technical document](docs/document.md) ([PDF](docs/document.pdf)), in Spanish
+- [Project notebook](notebooks/01_housing_prices_proyecto_final.ipynb), in Spanish
+- [Dataset description](docs/dataset/data_description.txt)
 
-## Autores
+## Academic context
 
-Proyecto final del curso Inteligencia Artificial, Universidad Nacional de Costa Rica, Sede Regional Brunca, Campus Pérez Zeledón.
-
-- Esteban Granados Sibaja
-- Juan Carlos Camacho Solano
-- Allan Vargas Torrer
-- Francisco Mora Cabezas
+- **Course:** Artificial Intelligence, Universidad Nacional de Costa Rica, Brunca Regional Campus, Pérez Zeledón
+- **Authors:** Esteban Granados Sibaja, Juan Carlos Camacho Solano, Allan Vargas Torrer and Francisco Mora Cabezas
