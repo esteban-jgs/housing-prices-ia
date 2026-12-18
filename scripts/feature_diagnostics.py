@@ -1,4 +1,4 @@
-"""Generate feature diagnostics inspired by COMPAÑERO analyses.
+"""Generate feature diagnostics.
 
 Outputs are written to reports/diagnostics:
 - estadisticas_numericas.csv
