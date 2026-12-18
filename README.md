@@ -27,7 +27,7 @@ The metrics come from [`reports/metrics_comparison.csv`](reports/metrics_compari
 - Streamlit app with four tabs: model comparison, most influential variables, performance and AI explanation.
 - Command-line predictions.
 - Notebook with the exploratory analysis, residuals and overfitting diagnosis.
-- 39 automated tests that run on GitHub Actions.
+- 41 automated tests that run on GitHub Actions.
 
 ## Getting started
 
@@ -71,7 +71,7 @@ Train both models (add `--tune` to repeat the hyperparameter tuning):
 python -m src.train
 ```
 
-Predict from the command line, with the size, neighborhood and number of bedrooms:
+Predict from the command line, with the size in square meters, the neighborhood and the number of bedrooms:
 
 ```bash
 python -m src.predict --tamano 120 --ubicacion NAmes --habitaciones 3
@@ -90,6 +90,12 @@ Generate the correlation, importance and frequency reports in `reports/diagnosti
 
 ```bash
 python scripts/feature_diagnostics.py
+```
+
+Repeat the ablation study:
+
+```bash
+python -m scripts.ablation_study
 ```
 
 ## AI explanation
