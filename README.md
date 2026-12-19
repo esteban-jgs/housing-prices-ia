@@ -9,6 +9,10 @@ Regression system that estimates the sale price of a house from 22 features, usi
 
 Built as the final project of the Artificial Intelligence course at Universidad Nacional de Costa Rica (UNA). The app, the notebook and the technical document are in Spanish.
 
+<p align="center">
+  <img src="docs/images/app.png" alt="Result screen with the estimated price and the comparison of both models" width="720" />
+</p>
+
 ## Results
 
 | Model | MAE | RMSE | R² | Cross-validation RMSE |
